@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100c20">
+
+    <title>A Little Story About Us ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="background">
+        <div class="stars" id="stars"></div>
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+    <!-- MUSIC -->
+    <audio id="backgroundMusic" loop>
+        <source src="assets/music.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-button" id="musicButton" onclick="toggleMusic()" aria-label="Toggle music">
+        ♫
+    </button>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="#" class="brand" onclick="showScreen('welcome'); return false;">
+            ♡ Ellie & You
+        </a>
+
+        <span class="nav-caption">A LITTLE STORY ABOUT US</span>
+    </nav>
+
+
+    <!-- =================================
+         SCREEN 1: WELCOME
+    ================================== -->
+
+    <main>
+
+    <section class="screen active" id="welcome">
+
+        <div class="welcome-content">
+
+            <div class="moon">☾</div>
+
+            <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+
+            <h1>Hey, <span>Ellie.</span></h1>
+
+            <p class="welcome-description">
+                Somewhere on the internet, two strangers
+                crossed paths.
+
+                Neither knew that an ordinary conversation
+                could become an unexpected story.
+            </p>
+
+            <div class="welcome-heart">♡</div>
+
+            <p class="welcome-small">
+                I made something special for you.
+            </p>
+
+            <button class="primary-button" onclick="openEnvelope()">
+                Open your little surprise
+                <span>→</span>
+            </button>
+
+            <p class="tiny-note">Made with care, just for you.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 2: ENVELOPE
+    ================================== -->
+
+    <section class="screen" id="envelope-screen">
+
+        <p class="eyebrow">A MESSAGE FOR ELLIE</p>
+
+        <h2>Something is waiting <span>for you.</span></h2>
+
+        <div class="envelope-container">
+
+            <div class="envelope" id="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter">
+                    <span>Dear Ellie ♡</span>
+                    <p>A little story awaits...</p>
+                </div>
+
+                <div class="envelope-front"></div>
+
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-seal">♡</div>
+
+            </div>
+
+        </div>
+
+        <p class="instruction" id="envelopeInstruction">
+            Tap the envelope to open it.
+        </p>
+
+        <button class="primary-button hidden" id="envelopeContinue"
+            onclick="showScreen('story')">
+            Discover our story →
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 3: OUR STORY
+    ================================== -->
+
+    <section class="screen content-screen" id="story">
+
+        <p class="eyebrow">CHAPTER ONE</p>
+
+        <h2>Every story has a <span>beginning.</span></h2>
+
+        <div class="story-card">
+
+            <div class="story-icon">✉</div>
+
+            <h3>Two strangers. One conversation.</h3>
+
+            <p>
+                We didn't meet in a movie.
+                There were no dramatic entrances or
+                magical coincidences.
+            </p>
+
+            <p>
+                We simply met online.
+
+                Two people who probably had no idea
+                that their conversations would eventually
+                become something worth remembering.
+            </p>
+
+            <p>
+                And slowly, through jokes, random stories,
+                little giggles and everyday conversations,
+                a connection began to grow.
+            </p>
+
+            <p class="pink-text">
+                Sometimes the best stories begin unexpectedly. ♡
+            </p>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-dot">01</div>
+                <div>
+                    <h3>The first hello</h3>
+                    <p>Two strangers started talking.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">02</div>
+                <div>
+                    <h3>The conversations</h3>
+                    <p>Random chats slowly became something special.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">03</div>
+                <div>
+                    <h3>The unexpected connection</h3>
+                    <p>And somewhere along the way, you became important to me.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="primary-button" onclick="showScreen('gallery')">
+            There's more to our story →
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 4: MEMORIES
+    ================================== -->
+
+    <section class="screen content-screen" id="gallery">
+
+        <p class="eyebrow">CHAPTER TWO</p>
+
+        <h2>Little moments, <span>big memories.</span></h2>
+
+        <p class="description">
+            Every connection has its little moments.
+            Here are a few spaces to celebrate ours.
+        </p>
+
+        <div class="memory-grid">
+
+            <div class="memory-card">
+                <img src="assets/memories/memory1.jpg"
+                     alt="A favourite shared memory"
+                     onerror="this.style.display='none'">
+
+                <div class="memory-caption">
+                    <span>♡</span>
+                    <h3>Our favourite moment</h3>
+                    <p>A memory worth keeping.</p>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <img src="assets/memories/memory2.jpg"
+                     alt="Another shared memory"
+                     onerror="this.style.display='none'">
+
+                <div class="memory-caption">
+                    <span>✦</span>
+                    <h3>The random moments</h3>
+                    <p>Because even the ordinary matters.</p>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <img src="assets/memories/memory3.jpg"
+                     alt="A special memory"
+                     onerror="this.style.display='none'">
+
+                <div class="memory-caption">
+                    <span>☾</span>
+                    <h3>More chapters ahead</h3>
+                    <p>There's still so much to discover.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="gallery-note">
+            Replace these spaces with real photos or
+            screenshots that you both are comfortable sharing.
+        </p>
+
+        <button class="primary-button" onclick="showScreen('appreciation')">
+            One more thing →
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 5: APPRECIATION
+    ================================== -->
+
+    <section class="screen content-screen" id="appreciation">
+
+        <p class="eyebrow">CHAPTER THREE</p>
+
+        <h2>Things I <span>appreciate about you.</span></h2>
+
+        <p class="description">
+            A few little things that deserve to be appreciated.
+        </p>
+
+        <div class="appreciation-grid">
+
+            <div class="app-card">
+                <span>☀️</span>
+                <h3>Your presence</h3>
+                <p>You make ordinary conversations memorable.</p>
+            </div>
+
+            <div class="app-card">
+                <span>🦋</span>
+                <h3>Your uniqueness</h3>
+                <p>There is something wonderfully individual about you.</p>
+            </div>
+
+            <div class="app-card">
+                <span>🌷</span>
+                <h3>Your kindness</h3>
+                <p>I appreciate the little things that make you who you are.</p>
+            </div>
+
+            <div class="app-card">
+                <span>🌙</span>
+                <h3>Your conversations</h3>
+                <p>Even our random discussions have become special.</p>
+            </div>
+
+        </div>
+
+        <button class="primary-button" onclick="showScreen('game')">
+            Let's play something 😂 →
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 6: INTERACTIVE GAME
+    ================================== -->
+
+    <section class="screen content-screen" id="game">
+
+        <p class="eyebrow">THE FUN CHAPTER</p>
+
+        <h2>Our little <span>universe.</span></h2>
+
+        <p class="description">
+            Five questions. No pressure. Just vibes. 😂
+        </p>
+
+        <div class="game-card">
+
+            <div class="game-progress">
+                <span id="questionNumber">QUESTION 1 OF 5</span>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+            </div>
+
+            <h3 id="gameQuestion">
+                Who is more likely to send random messages?
+            </h3>
+
+            <div class="game-options" id="gameOptions"></div>
+
+            <p id="gameFeedback"></p>
+
+            <button class="primary-button" id="nextGame"
+                onclick="nextQuestion()" disabled>
+                Next question →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 7: LETTER
+    ================================== -->
+
+    <section class="screen content-screen" id="letter">
+
+        <p class="eyebrow">A LITTLE LETTER</p>
+
+        <h2>Something from <span>my heart.</span></h2>
+
+        <div class="letter-paper">
+
+            <div class="letter-decoration">♡</div>
+
+            <p class="letter-greeting">Dear Ellie,</p>
+
+            <p>
+                I never expected to meet someone online
+                who would eventually become such a
+                meaningful part of my everyday life.
+            </p>
+
+            <p>
+                I enjoy our conversations, our jokes,
+                our random moments and the little things
+                that make our connection unique.
+            </p>
+
+            <p>
+                I appreciate you not because you're
+                perfect, but because you're you.
+            </p>
+
+            <p>
+                I know you've told me that relationships
+                can feel frightening, and I don't want
+                to overlook that.
+            </p>
+
+            <p>
+                I don't want to rush you, change your mind
+                through pressure or make you feel that
+                you owe me an answer.
+            </p>
+
+            <p>
+                I simply wanted to create something
+                that shows how much I value the connection
+                we've built.
+            </p>
+
+            <p class="letter-signature">
+                With appreciation,<br>
+                Someone who is glad to have met you. ♡
+            </p>
+
+        </div>
+
+        <button class="primary-button" onclick="showScreen('final')">
+            There's one last page →
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 8: FINAL QUESTION
+    ================================== -->
+
+    <section class="screen content-screen final-screen" id="final">
+
+        <div class="final-moon">☾</div>
+
+        <p class="eyebrow">THE NEXT CHAPTER</p>
+
+        <h2>
+            Perhaps something
+            <span>beautiful</span>
+            could begin here.
+        </h2>
+
+        <div class="final-card">
+
+            <p class="final-intro">Ellie,</p>
+
+            <p>
+                I don't know exactly what the future holds,
+                but I know that I'd love the opportunity
+                to discover it with you.
+            </p>
+
+            <p>
+                Not by rushing things.
+                Not by making unrealistic promises.
+                But by getting to know each other even more,
+                communicating honestly and seeing where
+                this connection takes us.
+            </p>
+
+            <h3>
+                Would you be comfortable giving us
+                a chance to explore something more
+                than friendship?
+            </h3>
+
+            <p class="final-small">
+                We can take things at a pace that feels
+                comfortable for both of us.
+            </p>
+
+        </div>
+
+        <div class="choice-buttons">
+
+            <button class="choice yes"
+                onclick="respond('yes')">
+                ❤️ I'd like to explore this
+            </button>
+
+            <button class="choice maybe"
+                onclick="respond('maybe')">
+                🌷 I need more time
+            </button>
+
+            <button class="choice no"
+                onclick="respond('no')">
+                🦋 I'd rather remain friends
+            </button>
+
+        </div>
+
+        <div class="response-area" id="responseArea"
+            aria-live="polite"></div>
+
+        <p class="final-footer">
+            Whatever your answer, thank you for being you. ♡
+        </p>
+
+    </section>
+
+    </main>
+
+    <footer>
+        <span>Made with care ♡</span>
+        <span>A Little Story About Us · 2026</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

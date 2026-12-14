@@ -1,0 +1,889 @@
+
+/* =================================
+   GLOBAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #100c20;
+    --surface: #1c1630;
+    --surface-light: #28203e;
+    --pink: #f1afd7;
+    --lavender: #c4a5f3;
+    --purple: #a783dc;
+    --white: #fff5fc;
+    --muted: #b9abc9;
+    --border: #493656;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =================================
+   BACKGROUND
+================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: .9;
+        transform: scale(1.2);
+    }
+}
+
+.glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .16;
+}
+
+.glow-one {
+    background: #b65bcf;
+    top: -200px;
+    left: -100px;
+}
+
+.glow-two {
+    background: #7156d9;
+    bottom: -200px;
+    right: -100px;
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 24px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    color: var(--pink);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-caption {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* =================================
+   MUSIC BUTTON
+================================= */
+
+.music-button {
+    position: fixed;
+    z-index: 20;
+    right: 22px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #29203b;
+    color: var(--pink);
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #0005;
+}
+
+.music-button:hover {
+    transform: scale(1.08);
+}
+
+/* =================================
+   SCREEN NAVIGATION
+================================= */
+
+.screen {
+    position: relative;
+    z-index: 1;
+    display: none;
+    width: 100%;
+    min-height: 82vh;
+    padding: 65px 20px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+    animation: screenEnter .8s ease both;
+}
+
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-screen {
+    max-width: 900px;
+    margin: auto;
+}
+
+/* =================================
+   TYPOGRAPHY
+================================= */
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(55px, 10vw, 100px);
+    line-height: 1.1;
+    margin: 15px 0 25px;
+}
+
+h2 {
+    font-size: clamp(34px, 6vw, 55px);
+    line-height: 1.3;
+    margin-bottom: 22px;
+}
+
+h1 span,
+h2 span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.eyebrow {
+    color: var(--lavender);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.description,
+.welcome-description {
+    max-width: 560px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    margin: 0 auto 25px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.primary-button {
+    border: none;
+    padding: 16px 28px;
+    border-radius: 40px;
+    background: linear-gradient(110deg, #efb2d6, #b69aef);
+    color: #25172e;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: .3s;
+}
+
+.primary-button span {
+    margin-left: 12px;
+}
+
+.primary-button:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #bd9bf244;
+}
+
+.primary-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* =================================
+   WELCOME
+================================= */
+
+.welcome-content {
+    max-width: 700px;
+}
+
+.moon {
+    font-size: 95px;
+    color: #f2dcff;
+    text-shadow: 0 0 40px #b99ae9;
+    animation: moonFloat 4s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.welcome-heart {
+    color: var(--pink);
+    font-size: 35px;
+    margin: 20px;
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.welcome-small {
+    color: var(--pink);
+    font-size: 14px;
+}
+
+.tiny-note {
+    margin-top: 35px;
+    color: #877a9b;
+    font-size: 12px;
+}
+
+/* =================================
+   ENVELOPE
+================================= */
+
+.envelope-container {
+    perspective: 1000px;
+    margin: 75px 0 35px;
+}
+
+.envelope {
+    position: relative;
+    width: 270px;
+    height: 175px;
+    background: #bd8ebf;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: .5s;
+    box-shadow: 0 20px 60px #0007;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #cba1d4;
+    border-radius: 5px;
+}
+
+.envelope-letter {
+    position: absolute;
+    width: 88%;
+    height: 145px;
+    background: #fff1fa;
+    color: #59425e;
+    left: 6%;
+    bottom: 5px;
+    padding: 25px 10px;
+    border-radius: 5px;
+    transition: .8s;
+    z-index: 2;
+}
+
+.envelope-letter span {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #a45eaa;
+}
+
+.envelope-letter p {
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #d3a6cf;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #e4b8dc;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: .8s;
+    z-index: 4;
+}
+
+.envelope-seal {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: #a55b9c;
+    font-size: 27px;
+    transition: .3s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .envelope-letter {
+    transform: translateY(-125px);
+}
+
+.envelope.open .envelope-seal {
+    opacity: 0;
+}
+
+.instruction {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* =================================
+   STORY CARD
+================================= */
+
+.story-card {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px #0004;
+}
+
+.story-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.story-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--pink);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.story-card p {
+    font-size: 14px;
+    color: #d0c2dd;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.pink-text {
+    color: var(--pink) !important;
+}
+
+/* =================================
+   TIMELINE
+================================= */
+
+.timeline {
+    text-align: left;
+    max-width: 550px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 28px;
+}
+
+.timeline-dot {
+    min-width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: #3b2a4e;
+    color: var(--pink);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.timeline-item h3 {
+    color: var(--pink);
+    margin-bottom: 7px;
+    font-size: 16px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =================================
+   PHOTO GALLERY
+================================= */
+
+.memory-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.memory-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.memory-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--pink);
+}
+
+.memory-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.memory-caption {
+    padding: 18px 12px;
+}
+
+.memory-caption span {
+    color: var(--pink);
+    font-size: 23px;
+}
+
+.memory-caption h3 {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.memory-caption p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.gallery-note {
+    color: #a99bb7;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =================================
+   APPRECIATION CARDS
+================================= */
+
+.appreciation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+    width: 100%;
+    margin: 25px 0;
+}
+
+.app-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 30px 20px;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.app-card:hover {
+    transform: translateY(-6px);
+    background: var(--surface-light);
+    border-color: var(--pink);
+}
+
+.app-card span {
+    font-size: 36px;
+}
+
+.app-card h3 {
+    margin: 15px 0 10px;
+    color: var(--pink);
+    font-size: 16px;
+}
+
+.app-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =================================
+   GAME
+================================= */
+
+.game-card {
+    width: 100%;
+    max-width: 570px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 23px;
+}
+
+.game-progress {
+    text-align: left;
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.progress-track {
+    height: 5px;
+    margin-top: 12px;
+    background: #40334d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 20%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    transition: .4s;
+}
+
+.game-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    line-height: 1.5;
+    margin: 30px 0;
+}
+
+.game-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.game-options button {
+    padding: 16px;
+    border-radius: 12px;
+    background: #302640;
+    color: white;
+    border: 1px solid #58446a;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.game-options button:hover,
+.game-options button.selected {
+    background: #513a5b;
+    border-color: var(--pink);
+}
+
+#gameFeedback {
+    margin-top: 20px;
+    color: var(--pink);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =================================
+   LETTER
+================================= */
+
+.letter-paper {
+    width: 100%;
+    max-width: 650px;
+    padding: 38px;
+    margin: 20px auto;
+    background: #f7e8f0;
+    color: #59465c;
+    border-radius: 6px;
+    text-align: left;
+    box-shadow: 0 20px 60px #0006;
+    transform: rotate(-.5deg);
+}
+
+.letter-decoration {
+    text-align: center;
+    color: #c27ab5;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.letter-greeting {
+    font-family: 'Playfair Display', serif;
+    color: #a45e9a;
+    font-size: 24px;
+}
+
+.letter-paper p {
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 19px;
+}
+
+.letter-signature {
+    color: #a45e9a;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+/* =================================
+   FINAL QUESTION
+================================= */
+
+.final-moon {
+    color: #f1d6ff;
+    font-size: 70px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 40px #b99ae9;
+}
+
+.final-card {
+    width: 100%;
+    max-width: 650px;
+    background: var(--surface);
+    border: 1px solid #80609a;
+    padding: 35px;
+    border-radius: 22px;
+    margin: 20px auto;
+    text-align: left;
+    box-shadow: 0 15px 50px #0004;
+}
+
+.final-card p {
+    color: #d5c6e0;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.final-intro {
+    color: var(--pink) !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px !important;
+}
+
+.final-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--pink);
+    line-height: 1.6;
+    margin: 30px 0;
+}
+
+.final-small {
+    font-size: 12px !important;
+    color: var(--lavender) !important;
+}
+
+.choice-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 380px;
+    margin: 15px auto;
+}
+
+.choice {
+    padding: 16px;
+    border-radius: 35px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.choice:hover {
+    transform: translateY(-3px);
+}
+
+.yes {
+    background: var(--pink);
+    color: #25152d;
+    border: none;
+}
+
+.maybe {
+    background: #382c4a;
+    color: white;
+    border: 1px solid #846ba0;
+}
+
+.no {
+    background: transparent;
+    color: #c6b5d2;
+    border: 1px solid #65556f;
+}
+
+.response-area {
+    max-width: 500px;
+    color: var(--pink);
+    line-height: 1.9;
+    margin: 25px auto;
+    font-size: 14px;
+}
+
+.final-footer {
+    color: #a99bb7;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    position: relative;
+    z-index: 1;
+    padding: 25px 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #8e809e;
+    font-size: 11px;
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 20px;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .nav-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .screen {
+        padding: 50px 18px;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+
+    .memory-card img {
+        height: 220px;
+    }
+
+    .appreciation-grid {
+        gap: 10px;
+    }
+
+    .app-card {
+        padding: 22px 12px;
+    }
+
+    .app-card p {
+        font-size: 11px;
+    }
+
+    .story-card,
+    .final-card,
+    .game-card {
+        padding: 24px 19px;
+    }
+
+    .letter-paper {
+        padding: 25px;
+    }
+
+    .envelope {
+        width: 245px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
